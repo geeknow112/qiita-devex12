@@ -96,9 +96,48 @@ flowchart LR
 
 ## 結果
 
-実際に実行した出力です。
+AWSのコンソール(KMS)で、各段階の画面を、撮りました。
+同じ手順を、もう1つ、別のキーで行い、状態を進めるたびに、画面を開いて、撮っています。
 
-![実行結果](https://raw.githubusercontent.com/geeknow112/qiita-devex12/main/images/kms-deletion/kms-lab-result.png)
+**キーを作った直後(ステータス: 有効)**
+
+![有効](https://raw.githubusercontent.com/geeknow112/qiita-devex12/main/images/kms-deletion/console-1-enabled.png)
+
+**削除を予約した後(ステータス: 削除保留中、スケジュールされた削除日が、7日後)**
+
+![削除保留中](https://raw.githubusercontent.com/geeknow112/qiita-devex12/main/images/kms-deletion/console-2-pending-deletion.png)
+
+**予約を取り消した後(ステータス: 無効)**
+
+![無効](https://raw.githubusercontent.com/geeknow112/qiita-devex12/main/images/kms-deletion/console-3-disabled.png)
+
+スクリプトの出力は、次のとおりです(3回目)。
+
+```text
+[07:28:00] 1. キーを作る
+  state=Enabled
+[07:28:01] 2. 暗号化する
+  state=Enabled  decrypt=成功
+[07:28:04] 3. 削除を予約する(待機7日)
+  state=PendingDeletion  decrypt=失敗(KMSInvalidStateException)
+[07:28:06] 4. 削除の予約を取り消す → 2秒おきに、状態と復号を記録
+  [07:28:07] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:10] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:14] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:17] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:21] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:25] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:28] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:32] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:36] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:39] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:43] state=Disabled  decrypt=失敗(DisabledException)
+  [07:28:47] state=PendingDeletion  decrypt=失敗(DisabledException)
+[07:28:51] 5. キーを有効化する
+  state=Enabled  decrypt=成功
+[07:28:53] 6. 後片付け: 再び削除を予約する(待機7日)
+  state=PendingDeletion
+```
 
 | 段階 | キーの状態 | 復号 |
 |---|---|---|
@@ -128,7 +167,28 @@ flowchart LR
 
 2回目の出力は、次のとおりです。
 
-![2回目の実行結果](https://raw.githubusercontent.com/geeknow112/qiita-devex12/main/images/kms-deletion/kms-retest-result.png)
+```text
+準備: 取り消し→有効化→暗号化→削除予約
+PendingDeletion
+[07:20:30] 取り消す
+[07:20:31] state=Disabled  decrypt=失敗(DisabledException)
+[07:20:34] state=Disabled  decrypt=失敗(DisabledException)
+[07:20:38] state=Disabled  decrypt=失敗(DisabledException)
+[07:20:41] state=Enabled  decrypt=失敗(DisabledException)
+[07:20:45] state=Enabled  decrypt=失敗(KMSInvalidStateException)
+[07:20:49] state=Disabled  decrypt=成功
+[07:20:52] state=Disabled  decrypt=失敗(DisabledException)
+[07:20:56] state=Disabled  decrypt=失敗(DisabledException)
+[07:20:59] state=Disabled  decrypt=失敗(DisabledException)
+[07:21:03] state=Disabled  decrypt=失敗(DisabledException)
+[07:21:07] state=Disabled  decrypt=失敗(DisabledException)
+[07:21:10] state=Disabled  decrypt=失敗(DisabledException)
+[07:21:14] state=Disabled  decrypt=失敗(DisabledException)
+[07:21:17] state=Disabled  decrypt=失敗(DisabledException)
+[07:21:21] state=Disabled  decrypt=失敗(DisabledException)
+後片付け
+PendingDeletion	2026-12-07T16:21:25.483000+09:00
+```
 
 <details><summary>kms-retest.sh の全文</summary>
 
