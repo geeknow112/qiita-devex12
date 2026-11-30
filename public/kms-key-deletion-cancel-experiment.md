@@ -1,18 +1,19 @@
 ---
-title: >-
-  KMSキーの「削除予約」は取り消せる ― 取り消した直後の十数秒、状態と復号の結果がゆれた(AWS CLIで実測)
+title: KMSキーの「削除予約」は取り消せる ― 取り消した直後の十数秒、状態と復号の結果がゆれた(AWS CLIで実測)
 tags:
   - AWS
-  - KMS
-  - AWSCLI
-  - セキュリティ
+  - kms
+  - awscli
+  - Security
   - 暗号化
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-11-30T16:52:59+09:00'
+id: 3ae2001c158b84909d00
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 ## はじめに
