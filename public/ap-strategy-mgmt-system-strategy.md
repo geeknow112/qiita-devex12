@@ -1,18 +1,19 @@
 ---
-title: >-
-  ERP・SCM・CRMの違いを、一言で言い切る｜システム戦略【応用情報 試験対策】
+title: ERP・SCM・CRMの違いを、一言で言い切る｜システム戦略【応用情報 試験対策】
 tags:
   - ERP
-  - SCM
+  - scm
   - CRM
   - 応用情報技術者試験
   - 試験対策
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-08T22:58:38+09:00'
+id: f83861a75604c02e461b
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 応用情報技術者試験で、混同しやすい用語を、**ERP**、**SCM**、**CRM**の3つに絞って整理します。
