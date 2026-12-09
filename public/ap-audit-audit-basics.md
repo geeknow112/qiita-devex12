@@ -1,16 +1,17 @@
 ---
-title: >-
-  監査人の立場・監査証拠・監査調書の違いを、一言で言い切る｜監査の基本【応用情報 試験対策】
+title: 監査人の立場・監査証拠・監査調書の違いを、一言で言い切る｜監査の基本【応用情報 試験対策】
 tags:
   - システム監査
   - 応用情報技術者試験
   - 試験対策
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-09T18:29:54+09:00'
+id: 320bed530b6e97864ea5
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 応用情報技術者試験で、混同しやすい用語を、**監査人の立場**、**監査証拠**、**監査調書**の3つに絞って整理します。
