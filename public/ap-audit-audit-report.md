@@ -1,17 +1,18 @@
 ---
-title: >-
-  監査報告書と指摘事項・フォローアップ・保証型と助言型の違いを、一言で言い切る｜報告とフォローアップ【応用情報 試験対策】
+title: 監査報告書と指摘事項・フォローアップ・保証型と助言型の違いを、一言で言い切る｜報告とフォローアップ【応用情報 試験対策】
 tags:
   - システム監査
   - フォローアップ
   - 応用情報技術者試験
   - 試験対策
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-09T18:29:15+09:00'
+id: 0f64e7b9447b24e8c307
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 応用情報技術者試験で、混同しやすい用語を、**監査報告書と指摘事項**、**フォローアップ**、**保証型と助言型**の3つに絞って整理します。
