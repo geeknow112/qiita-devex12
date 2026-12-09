@@ -1,18 +1,19 @@
 ---
-title: >-
-  インシデント管理・問題管理・変更管理の違いを、一言で言い切る｜サービスの運用【応用情報 試験対策】
+title: インシデント管理・問題管理・変更管理の違いを、一言で言い切る｜サービスの運用【応用情報 試験対策】
 tags:
-  - ITIL
-  - ITサービスマネジメント
+  - itil
+  - itサービスマネジメント
   - インシデント管理
   - 応用情報技術者試験
   - 試験対策
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-09T18:28:13+09:00'
+id: 4e92d7209df9c6839687
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 応用情報技術者試験で、混同しやすい用語を、**インシデント管理**、**問題管理**、**変更管理**の3つに絞って整理します。
