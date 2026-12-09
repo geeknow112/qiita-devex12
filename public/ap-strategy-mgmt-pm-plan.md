@@ -1,6 +1,5 @@
 ---
-title: >-
-  WBS・ガントチャート・アローダイアグラムの違いを、一言で言い切る｜プロジェクトの計画【応用情報 試験対策】
+title: WBS・ガントチャート・アローダイアグラムの違いを、一言で言い切る｜プロジェクトの計画【応用情報 試験対策】
 tags:
   - プロジェクトマネジメント
   - WBS
@@ -8,11 +7,13 @@ tags:
   - 応用情報技術者試験
   - 試験対策
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-09T18:27:41+09:00'
+id: b6ceaf71bcde4e454916
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 応用情報技術者試験で、混同しやすい用語を、**WBS**、**ガントチャート**、**アローダイアグラム**の3つに絞って整理します。
