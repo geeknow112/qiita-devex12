@@ -1,6 +1,7 @@
-# 公開待ち(queue/)の記事を、毎日12:00(JST)に、1本だけ公開する。
+# 公開待ち(queue/)の記事を、毎日12:00(JST)に、既定で5本、公開する。
 # - queue/ に置いただけでは、公開されない。マージが「承認」、このワークフローが「公開日時の管理」。
 # - 公開の順番は、queue/ に追加された(コミットされた)順。
+# - 1回に公開する本数は、リポジトリの変数 PUBLISH_PER_RUN で変えられる（未設定なら5本）。手動実行のときは、入力欄 count でも指定できる。
 # - GITHUB_TOKEN のpushでは、publish.yml が動かないため、移動と公開は、同じジョブの中で行う。
 name: Scheduled publish
 
@@ -13,6 +14,10 @@ on:
         description: 'true にすると、公開せず、選ばれる記事を表示するだけ'
         required: false
         default: 'false'
+      count:
+        description: '今回、公開する本数（空なら、変数 PUBLISH_PER_RUN、それも無ければ5本）'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -24,27 +29,30 @@ concurrency:
 jobs:
   scheduled_publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      PER_RUN: ${{ github.event.inputs.count || vars.PUBLISH_PER_RUN || '5' }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: キューから、公開する記事を1本選ぶ
+      - name: キューから、公開する記事を選ぶ（追加された順に、PER_RUN 本）
         id: pick
         run: |
-          next=""
-          oldest=""
+          case "$PER_RUN" in ''|*[!0-9]*) echo "本数が数字ではありません: $PER_RUN"; exit 1;; esac
+          list=""
           for f in queue/*.md; do
             [ -e "$f" ] || continue
             [ "$(basename "$f")" = "README.md" ] && continue
             t=$(git log --diff-filter=A --format=%ct -1 -- "$f")
-            if [ -z "$oldest" ] || [ "$t" -lt "$oldest" ]; then oldest="$t"; next="$f"; fi
+            list="$list$t $f"$'\n'
           done
+          next=$(printf '%s' "$list" | sort -n | head -n "$PER_RUN" | cut -d' ' -f2- | tr '\n' ' ' | sed 's/ *$//')
           if [ -z "$next" ]; then
             echo "キューは空です。公開するものはありません。"
           else
-            echo "公開する記事: $next"
+            echo "公開する記事（最大 $PER_RUN 本）: $next"
           fi
           echo "next=$next" >> "$GITHUB_OUTPUT"
 
@@ -53,8 +61,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git mv "${{ steps.pick.outputs.next }}" public/
-          git commit -m "公開: ${{ steps.pick.outputs.next }} を public/ に移す(スケジュール公開)"
+          n=0
+          for f in ${{ steps.pick.outputs.next }}; do
+            git mv "$f" public/
+            n=$((n+1))
+          done
+          git commit -m "公開: queue/ の記事 ${n} 本を public/ に移す(スケジュール公開)" -m "${{ steps.pick.outputs.next }}"
           git push
 
       - uses: increments/qiita-cli/actions/publish@v1
